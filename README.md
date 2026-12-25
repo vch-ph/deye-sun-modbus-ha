@@ -1,6 +1,6 @@
 # Deye Modbus for Home Assistant
 
-Local Home Assistant integration for **Deye three-phase hybrid inverters** (SUN-\*K-SG04LP3 / SG05LP3 family, including the SUN-12K-SG05LP3). It talks Modbus TCP directly to the inverter's WiFi/LAN logger or an RS485-to-TCP gateway — no cloud, no SolarMAN account required.
+Local Home Assistant integration for **Deye three-phase hybrid inverters** (SUN-\*K-SG04LP3 / SG05LP3 family, including the SUN-12K-SG05LP3). It talks Modbus TCP/UDP directly to the inverter's WiFi/LAN logger or an RS485-to-TCP gateway — no cloud, no SolarMAN account required.
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
 [![Integration](https://img.shields.io/badge/type-local__polling-brightgreen.svg)](#)
@@ -31,7 +31,7 @@ Local Home Assistant integration for **Deye three-phase hybrid inverters** (SUN-
 
 1. In Home Assistant go to **HACS**.
 2. Open the top-right menu **⋮ → Custom repositories**.
-3. Add the repository URL `https://github.com/vitalii-chukhrii/deye-modbus-ha-clone` and choose category **Integration**.
+3. Add the repository URL `https://github.com/vch-ph/deye-sun-modbus-ha` and choose category **Integration**.
 4. Find **Deye Modbus (Hybrid Inverter)** in the list and click **Download / Install**.
 5. **Restart Home Assistant.**
 6. Go to **Settings ▸ Devices & Services ▸ Add Integration** and search for **Deye Modbus**.
@@ -180,40 +180,3 @@ The control and service entities **write settings to your inverter**. Changing w
 - Architecture modeled on a **Growatt Modbus** Home Assistant integration (coordinator + YAML-driven register map pattern).
 - Register map derived from **Deye's official Modbus protocol documentation** for the three-phase energy-storage (hybrid) inverters.
 - Built on [`pymodbus`](https://github.com/pymodbus-dev/pymodbus).
-
----
-
-## Česky
-
-**Deye Modbus pro Home Assistant** je lokální integrace pro **třífázové hybridní měniče Deye** (řada SUN-\*K-SG04LP3 / SG05LP3, včetně SUN-12K-SG05LP3). Komunikuje přímo přes Modbus TCP s WiFi/LAN loggerem měniče (výchozí port **8899**) nebo s převodníkem RS485↔TCP (obvykle port **502**). Nepotřebuje cloud ani účet SolarMAN — vše probíhá ve vaší síti.
-
-### Instalace přes HACS
-
-1. V **HACS** otevřete menu **⋮ → Custom repositories** (Vlastní repozitáře).
-2. Přidejte adresu `https://github.com/vitalii-chukhrii/deye-modbus-ha-clone` a jako kategorii zvolte **Integration**.
-3. Najděte **Deye Modbus (Hybrid Inverter)** a nainstalujte.
-4. **Restartujte Home Assistant.**
-5. Přejděte do **Nastavení ▸ Zařízení a služby ▸ Přidat integraci** a vyhledejte **Deye Modbus**.
-
-Ruční instalace: zkopírujte složku `custom_components/deye_modbus` do `/config/custom_components/` a Home Assistant restartujte.
-
-### Konfigurace
-
-Ve formuláři při přidání integrace zadáte:
-
-- **Model měniče** — výběr z rozbalovacího seznamu (určuje mapu registrů).
-- **Host / IP** — adresa loggeru nebo převodníku, např. `192.168.x.x`.
-- **Port** — `8899` pro WiFi/LAN logger Deye, `502` pro převodník RS485↔TCP. Pokud si nejste jistí, zkuste nejdřív `8899`.
-- **Modbus unit ID** — obvykle `1`.
-- **Běžný interval čtení** — `15` s (rozsah 5–300 s), pro registry s `poll: ordinar` nebo bez atributu `poll`.
-- **Rychlý interval čtení** — `5` s pro registry označené `poll: fast`; musí být kratší než běžný interval.
-
-IP adresu měniče najdete v seznamu klientů DHCP na routeru; doporučuje se nastavit statickou (rezervovanou) adresu.
-
-### Entity a ovládání
-
-Integrace zpřístupní senzory (FV panely, baterie, síť import/export, zátěž, teploty, denní i celková energie) a ovládací prvky (režim práce, prodej do sítě, nabíjení ze sítě/generátoru, limity proudu a SOC baterie, maximální prodejní výkon, programování podle času – TOU). Některé entity jsou ve výchozím stavu **vypnuté** (PV3/PV4, detaily po fázích, TOU sloty) — zapnete je v nastavení dané entity.
-
-### Upozornění
-
-Zápisové entity a služby **mění nastavení měniče** a mohou ovlivnit jeho chování i baterii. Používejte na vlastní riziko. Pozor: měnič/logger přijímá **jen jedno Modbus spojení** — integrace se proto vylučuje se SolarMAN cloudem i s jiným Modbus dotazovačem.

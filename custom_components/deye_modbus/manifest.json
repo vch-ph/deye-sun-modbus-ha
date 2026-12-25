@@ -2,13 +2,13 @@
   "domain": "deye_modbus",
   "name": "Deye Modbus (Hybrid Inverter)",
   "codeowners": [
-    "@vitalii-chukhrii"
+    "@vch-ph"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/vitalii-chukhrii/deye-modbus-ha-clone",
+  "documentation": "https://github.com/vch-ph/deye-sun-modbus-ha",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/vitalii-chukhrii/deye-modbus-ha-clone/issues",
+  "issue_tracker": "https://github.com/vch-ph/deye-sun-modbus-ha/issues",
   "loggers": [
     "pymodbus",
     "custom_components.deye_modbus"

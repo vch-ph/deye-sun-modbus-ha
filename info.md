@@ -26,4 +26,4 @@ Some entities (PV3/PV4, per-phase detail, TOU slots) ship **disabled by default*
 
 > Note: the inverter accepts only **one Modbus connection at a time**, so this conflicts with SolarMAN cloud logging and other Modbus pollers.
 
-See the [README](https://github.com/vitalii-chukhrii/deye-modbus-ha-clone) for the full entity list, options, services and troubleshooting.
+See the [README](https://github.com/vch-ph/deye-sun-modbus-ha) for the full entity list, options, services and troubleshooting.
